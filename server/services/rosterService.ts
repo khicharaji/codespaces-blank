@@ -34,10 +34,11 @@ class RosterService {
     weekEndDate.setDate(weekEndDate.getDate() + 6);
     const weekStartStr = weekStartDate.toISOString().split('T')[0];
 
-    // Check if roster already exists for this week
+    // Check if roster already exists for this week and delete it
     const existingRoster = await Roster.findByWeekStartDate(weekStartStr);
     if (existingRoster) {
-      throw new Error('Roster already exists for this week. Please delete it first if you want to regenerate.');
+      console.log(`Deleting existing roster for week starting ${weekStart}`);
+      await this.deleteRoster(existingRoster._id as string);
     }
 
     console.log(`Generating roster for week starting ${weekStart}`);

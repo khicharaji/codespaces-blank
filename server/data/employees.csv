@@ -1,3 +1,31 @@
-_id,name,email,department,employeeId,status,createdAt,updatedAt
-9f4739cc-6297-4b3d-8300-8a6a9bed5d9f,John Smith,john.smith@company.com,Developer,DEV001,Available,2025-12-11T20:04:08.219Z,2025-12-11T20:04:08.219Z
-7e14e4f7-8905-4543-93e2-2624999a489a,Maria Perez,maria.p@company.com,Platform,PLT005,Available,2025-12-11T20:04:08.256Z,2025-12-11T20:04:08.256Z
+_id,name,email,department,employeeId,status,createdAt,updatedAt,lastDutyDate
+542f03ce-c6c5-4543-b212-4dcf505c447d,John Smith,john.smith@company.com,Developer,DEV001,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.349Z,2025-12-15T00:00:00.000Z
+83d0c29d-61d0-4f2e-a9c6-dac7738a5c6f,Sarah Johnson,sarah.j@company.com,Developer,DEV002,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.350Z,2025-12-15T00:00:00.000Z
+fa4dd8c8-a7b0-498a-a80c-421b64fd7054,Michael Chen,michael.c@company.com,Developer,DEV003,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.350Z,2025-12-15T00:00:00.000Z
+90f62244-da3c-4deb-a6e4-b25f28dd5997,Emily Davis,emily.d@company.com,Developer,DEV004,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.351Z,2025-12-15T00:00:00.000Z
+17edc1b0-e7fd-4de6-b04b-545d63095ac6,David Wilson,david.w@company.com,Developer,DEV005,On Duty,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.357Z,2025-12-15T00:00:00.000Z
+25e77015-6c99-47ce-bb97-b1dd4fc184bf,Jessica Brown,jessica.b@company.com,Developer,DEV006,On Duty,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.358Z,2025-12-15T00:00:00.000Z
+604ea359-abc0-4e79-8e0c-d1c5d176ccc9,James Taylor,james.t@company.com,Developer,DEV007,On Duty,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.359Z,2025-12-15T00:00:00.000Z
+5e52695a-6794-4925-924f-ec4ff041340c,Lisa Anderson,lisa.a@company.com,Developer,DEV008,On Duty,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.360Z,2025-12-15T00:00:00.000Z
+eadc4e65-5a9e-442a-8888-0dc24e9b7281,Robert Martinez,robert.m@company.com,Developer,DEV009,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:24.191Z,2025-12-08T00:00:00.000Z
+a543b464-0ed5-45bf-8881-c07b5054abfb,Amanda White,amanda.w@company.com,Developer,DEV010,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:24.192Z,2025-12-08T00:00:00.000Z
+094355b1-e02b-401a-a53e-455c14ef00ab,Christopher Lee,chris.l@company.com,Developer,DEV011,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:24.194Z,2025-12-08T00:00:00.000Z
+e8fbdba7-d0f7-4365-be76-b947cfa4b1ae,Michelle Garcia,michelle.g@company.com,Developer,DEV012,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:24.197Z,2025-12-08T00:00:00.000Z
+03cbd292-ae88-4160-970a-42b376a30adc,Daniel Rodriguez,daniel.r@company.com,Developer,DEV013,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:14.794Z,2025-12-15T00:00:00.000Z
+c975d169-312d-4219-8035-6b76f0beb222,Jennifer Lopez,jennifer.l@company.com,Developer,DEV014,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:14.800Z,2025-12-15T00:00:00.000Z
+91088140-5f22-432b-9349-ae20f6234940,Matthew Harris,matthew.h@company.com,Developer,DEV015,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:14.804Z,2025-12-15T00:00:00.000Z
+297e524e-2bc9-447b-b38a-f59400e728d3,Ashley Clark,ashley.c@company.com,Developer,DEV016,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:14.808Z,2025-12-15T00:00:00.000Z
+11447663-62de-410f-bc40-4b865636086b,Joshua Lewis,joshua.l@company.com,Developer,DEV017,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:17.043Z,2025-12-15T00:00:00.000Z
+a7cbb701-ad6e-4ce9-9bd5-02123e03a2c8,Stephanie Walker,stephanie.w@company.com,Developer,DEV018,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:17.043Z,2025-12-15T00:00:00.000Z
+40703e8e-dfa7-4468-91cd-406e0e0fb892,Andrew Hall,andrew.h@company.com,Developer,DEV019,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:17.044Z,2025-12-15T00:00:00.000Z
+effb8cb8-e9a7-4828-9d8e-1b73f4f68d89,Nicole Young,nicole.y@company.com,Developer,DEV020,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:17.045Z,2025-12-15T00:00:00.000Z
+27bf9c09-0858-4c57-b31d-f98196b2674d,Kevin King,kevin.k@company.com,Ops,OPS001,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.352Z,2025-12-15T00:00:00.000Z
+20d2cf2a-331b-4e42-9ad7-a6c7bb4cc74c,Rachel Wright,rachel.w@company.com,Ops,OPS002,On Duty,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.361Z,2025-12-15T00:00:00.000Z
+3da9ccbe-33f5-4aa6-a034-b50300907173,Brian Scott,brian.s@company.com,Ops,OPS003,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:24.198Z,2025-12-08T00:00:00.000Z
+e51eb8ca-c74f-495c-b3db-6ac1e32c2ac1,Laura Green,laura.g@company.com,Ops,OPS004,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:14.811Z,2025-12-15T00:00:00.000Z
+034223f1-e583-4008-897a-9cb953e80e91,Steven Adams,steven.a@company.com,Ops,OPS005,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:17.045Z,2025-12-15T00:00:00.000Z
+87876534-0e57-4c5b-bd88-5c9491f1ddf1,Karen Baker,karen.b@company.com,Platform,PLT001,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.352Z,2025-12-15T00:00:00.000Z
+6f607e14-3c93-4bdc-ae6a-3be36ff283d5,Thomas Nelson,thomas.n@company.com,Platform,PLT002,On Duty,2025-12-12T05:54:16.559Z,2025-12-12T06:16:28.362Z,2025-12-15T00:00:00.000Z
+d9faea8b-c7b2-49ea-a084-89da1f7d4970,Patricia Carter,patricia.c@company.com,Platform,PLT003,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:16:24.199Z,2025-12-08T00:00:00.000Z
+ab77c917-3f80-4e72-bebe-75c43a26358c,Richard Mitchell,richard.m@company.com,Platform,PLT004,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:14.812Z,2025-12-15T00:00:00.000Z
+18aaea8a-8668-498f-8929-58580aace6fc,Maria Perez,maria.p@company.com,Platform,PLT005,Available,2025-12-12T05:54:16.559Z,2025-12-12T06:04:17.046Z,2025-12-15T00:00:00.000Z

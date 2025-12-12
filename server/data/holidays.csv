@@ -1,0 +1,2 @@
+_id,employeeId,startDate,endDate,days,notes,status,createdAt,updatedAt
+f5ad2a6e-4f79-4d2e-9b25-033d85d0388e,542f03ce-c6c5-4543-b212-4dcf505c447d,2025-12-21T00:00:00.000Z,2025-12-28T00:00:00.000Z,8,,Approved,2025-12-12T06:16:06.131Z,2025-12-12T06:16:16.171Z

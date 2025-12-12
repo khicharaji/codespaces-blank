@@ -18,9 +18,9 @@ export const getHolidays = async () => {
 
 // Description: Request holiday
 // Endpoint: POST /api/holidays
-// Request: { startDate: string, endDate: string, notes?: string }
+// Request: { employeeId: string, startDate: string, endDate: string, notes?: string }
 // Response: { holiday: Holiday, message: string }
-export const requestHoliday = async (data: { startDate: string; endDate: string; notes?: string }) => {
+export const requestHoliday = async (data: { employeeId: string; startDate: string; endDate: string; notes?: string }) => {
   try {
     const response = await api.post('/api/holidays', data);
     return response.data;

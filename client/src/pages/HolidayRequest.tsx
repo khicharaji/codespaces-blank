@@ -1,17 +1,27 @@
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { CalendarIcon } from 'lucide-react';
+import { CalendarIcon, User } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { useToast } from '@/hooks/useToast';
 import { requestHoliday } from '@/api/holidays';
+import { getEmployees } from '@/api/employees';
 import { format, differenceInDays } from 'date-fns';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { Employee } from '@/types/employee';
 
 interface HolidayRequestForm {
   startDate: Date;
@@ -22,13 +32,39 @@ interface HolidayRequestForm {
 export function HolidayRequest() {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user } = useAuth();
   const [startDate, setStartDate] = useState<Date>();
   const [endDate, setEndDate] = useState<Date>();
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [selectedEmployeeId, setSelectedEmployeeId] = useState<string>(user?._id || '');
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = useForm<HolidayRequestForm>();
+
+  // Fetch employees on mount
+  useEffect(() => {
+    const fetchEmployees = async () => {
+      try {
+        const data = await getEmployees();
+        setEmployees(data.employees);
+        // Set the current user as default
+        if (user?._id && !selectedEmployeeId) {
+          setSelectedEmployeeId(user._id);
+        }
+      } catch (error) {
+        console.error('Error fetching employees:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to load employees',
+          variant: 'destructive',
+        });
+      }
+    };
+
+    fetchEmployees();
+  }, []);
 
   const calculateDays = () => {
     if (startDate && endDate) {
@@ -58,12 +94,14 @@ export function HolidayRequest() {
 
     try {
       console.log('Submitting holiday request:', {
+        employeeId: selectedEmployeeId,
         startDate: format(startDate, 'yyyy-MM-dd'),
         endDate: format(endDate, 'yyyy-MM-dd'),
         notes: data.notes,
       });
 
       await requestHoliday({
+        employeeId: selectedEmployeeId,
         startDate: format(startDate, 'yyyy-MM-dd'),
         endDate: format(endDate, 'yyyy-MM-dd'),
         notes: data.notes,
@@ -86,6 +124,8 @@ export function HolidayRequest() {
     }
   };
 
+  const selectedEmployee = employees.find((e) => e._id === selectedEmployeeId);
+
   return (
     <div className="space-y-6">
       <div>
@@ -101,6 +141,22 @@ export function HolidayRequest() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="employee">Select Employee</Label>
+                <Select value={selectedEmployeeId} onValueChange={setSelectedEmployeeId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select an employee" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {employees.map((emp) => (
+                      <SelectItem key={emp._id} value={emp._id}>
+                        {emp.name} ({emp.email})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               <div className="space-y-2">
                 <Label>Start Date</Label>
                 <Popover>
@@ -187,6 +243,15 @@ export function HolidayRequest() {
             <CardDescription>Review your holiday request details</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Employee Name</p>
+              <div className="flex items-center gap-2">
+                <User className="h-4 w-4" />
+                <p className="text-lg font-semibold">
+                  {selectedEmployee?.name || user?.email || 'Not available'}
+                </p>
+              </div>
+            </div>
             <div className="space-y-2">
               <p className="text-sm text-muted-foreground">Start Date</p>
               <p className="text-lg font-semibold">

@@ -32,6 +32,18 @@ class EmployeeModel {
     return employee;
   }
 
+  async createMany(dataArray: Omit<IEmployee, '_id' | 'createdAt' | 'updatedAt'>[]): Promise<IEmployee[]> {
+    const now = new Date().toISOString();
+    const employees: IEmployee[] = dataArray.map(data => ({
+      _id: randomUUID(),
+      ...data,
+      createdAt: now,
+      updatedAt: now,
+    }));
+    await csvDb.insertMany(this.collection, employees as any);
+    return employees;
+  }
+
   async findById(id: string): Promise<IEmployee | null> {
     return (await csvDb.findById(this.collection, id)) as IEmployee | null;
   }

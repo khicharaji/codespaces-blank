@@ -60,7 +60,7 @@ async function seedDatabase() {
       console.log('Seeding employees...');
 
       // Seed employees with auto-generated employee IDs
-      const employeePromises = seedEmployees.map(async (emp, index) => {
+      const employeesToCreate = seedEmployees.map((emp, index) => {
         const department = emp.department;
         let prefix = '';
         let count = 0;
@@ -82,16 +82,16 @@ async function seedDatabase() {
 
         const employeeId = `${prefix}${String(count).padStart(3, '0')}`;
 
-        return Employee.create({
+        return {
           name: emp.name,
           email: emp.email,
           department: emp.department,
           employeeId,
-          status: 'Available',
-        });
+          status: 'Available' as const,
+        };
       });
 
-      await Promise.all(employeePromises);
+      await Employee.createMany(employeesToCreate);
       console.log(`✓ Seeded ${seedEmployees.length} employees successfully`);
     }
 

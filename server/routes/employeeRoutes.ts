@@ -1,7 +1,5 @@
 import express, { Request, Response } from 'express';
-import { requireUser } from './middlewares/auth';
 import employeeService from '../services/employeeService';
-import { ROLES } from 'shared';
 
 const router = express.Router();
 
@@ -9,7 +7,7 @@ const router = express.Router();
 // Endpoint: GET /api/employees
 // Request: { department?: string }
 // Response: { employees: Employee[] }
-router.get('/', requireUser(), async (req: Request, res: Response) => {
+router.get('/', async (req: Request, res: Response) => {
   try {
     const { department } = req.query;
 
@@ -31,7 +29,7 @@ router.get('/', requireUser(), async (req: Request, res: Response) => {
 // Endpoint: GET /api/employees/:id
 // Request: {}
 // Response: { employee: Employee }
-router.get('/:id', requireUser(), async (req: Request, res: Response) => {
+router.get('/:id', async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
@@ -55,7 +53,7 @@ router.get('/:id', requireUser(), async (req: Request, res: Response) => {
 // Endpoint: POST /api/employees
 // Request: { name: string, email: string, department: string }
 // Response: { employee: Employee, message: string }
-router.post('/', requireUser([ROLES.ADMIN]), async (req: Request, res: Response) => {
+router.post('/', async (req: Request, res: Response) => {
   try {
     const { name, email, department } = req.body;
 
@@ -84,7 +82,7 @@ router.post('/', requireUser([ROLES.ADMIN]), async (req: Request, res: Response)
 // Endpoint: PUT /api/employees/:id
 // Request: { name?: string, email?: string, department?: string }
 // Response: { employee: Employee, message: string }
-router.put('/:id', requireUser([ROLES.ADMIN]), async (req: Request, res: Response) => {
+router.put('/:id', async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const { name, email, department } = req.body;
@@ -114,7 +112,7 @@ router.put('/:id', requireUser([ROLES.ADMIN]), async (req: Request, res: Respons
 // Endpoint: DELETE /api/employees/:id
 // Request: {}
 // Response: { message: string }
-router.delete('/:id', requireUser([ROLES.ADMIN]), async (req: Request, res: Response) => {
+router.delete('/:id', async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 

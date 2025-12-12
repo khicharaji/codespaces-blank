@@ -36,13 +36,7 @@ const isRefreshTokenEndpoint = (url: string): boolean => {
 const setupInterceptors = (apiInstance: typeof axios) => {
   apiInstance.interceptors.request.use(
     (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
-      if (!accessToken) {
-        accessToken = localStorage.getItem('accessToken');
-      }
-      if (accessToken && config.headers) {
-        config.headers.Authorization = `Bearer ${accessToken}`;
-      }
-
+      // Authentication disabled - no token needed
       return config;
     },
     (error: AxiosError): Promise<AxiosError> => Promise.reject(error)
